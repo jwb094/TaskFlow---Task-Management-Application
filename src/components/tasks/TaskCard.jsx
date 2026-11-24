@@ -7,6 +7,8 @@ const priorityClasses = {
   2: "bg-amber-50 text-amber-700",
   3: "bg-rose-50 text-rose-700",
 };
+const fieldClassName =
+  "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
 
 export default function TaskCard({
   // Card workflow: receives the task record to display and edit.
