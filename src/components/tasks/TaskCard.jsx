@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CATEGORIES, PRIORITIES } from "../../data/taskOptions";
+import { CATEGORIES, PRIORITIES, STATUSES } from "../../data/taskOptions";
 import TaskForm from "./TaskForm";
 
 const priorityClasses = {
@@ -45,14 +45,14 @@ export default function TaskCard({
   }
 
   function handleChangeTaskStatus(newStatus) {
-  // Construct updated task object
-     const updateStatusTask = {
+    // Convert the select's string value to the numeric status ID used by the board.
+    const updateStatusTask = {
       ...task,
-        status:newStatus,
-      };
-  // Pass updated task to parent
- onStatusSwitchTask(updateStatusTask);
-}
+      status: Number(newStatus),
+    };
+    // Pass the updated task to the parent so it moves to the matching column.
+    onStatusSwitchTask(updateStatusTask);
+  }
 
   return (
     <article className="task-card rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md">
@@ -124,6 +124,7 @@ export default function TaskCard({
             <h3 className="task-card__title text-sm font-semibold leading-5 text-slate-900">
               {task.title}
             </h3>
+
             {priority && (
               <span
                 className={`task-card__priority shrink-0 rounded-full px-2 py-1 text-xs font-medium ${
@@ -133,6 +134,30 @@ export default function TaskCard({
                 {priority.label}
               </span>
             )}
+          </div>
+          {/** change status */}
+
+          <div>
+            <label
+              className="block text-xs font-semibold text-slate-700"
+             htmlFor={`status-${task.id}`}
+            >
+              Change Status
+            </label>
+            <select
+              className={fieldClassName}
+              id={`status-${task.id}`}
+              name="status"
+              value={task.status}
+              onChange={(event) => handleChangeTaskStatus(event.target.value)}
+            >
+              {/* Use the shared priority options so labels match task cards. */}
+              {STATUSES.map((status) => (
+                <option key={status.id} value={status.id}>
+                  {status.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <p className="task-card__description line-clamp-3 text-sm leading-5 text-slate-600">
