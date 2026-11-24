@@ -15,6 +15,8 @@ export default function TaskCard({
   onUpdateTask,
   // Delete workflow: passes the task record to the board for removal.
   onDeleteTask,
+  // Status workflow: passes a task with a changed status back to the board.
+  onStatusSwitchTask,
 }) {
   // Resolve display-only task metadata from the shared option lists.
   // Match stored IDs to the shared option data used by the board.
@@ -39,6 +41,16 @@ export default function TaskCard({
   function handleDeleteClick(taskToBeDeleted) {
     onDeleteTask(taskToBeDeleted);
   }
+
+  function handleChangeTaskStatus(newStatus) {
+  // Construct updated task object
+     const updateStatusTask = {
+      ...task,
+        status:newStatus,
+      };
+  // Pass updated task to parent
+ onStatusSwitchTask(updateStatusTask);
+}
 
   return (
     <article className="task-card rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md">
