@@ -35,8 +35,20 @@ export default function Dashboard() {
 
   // Delete workflow: remove the selected task from the current task list.
   function handleDeleteTask(taskToBeDeleted) {
-    setTasks((previousTasks) => 
-      previousTasks.filter((task) => task.id !== taskToBeDeleted.id)
+    setTasks((previousTasks) =>
+      previousTasks.filter((task) => task.id !== taskToBeDeleted.id),
+    );
+  }
+
+  function handleStatusSwitchTask(taskStatus) {
+    setTasks((previousTasks) =>
+      // Replace the matching task and preserve every other task unchanged.
+      previousTasks.map((task) =>
+        task.id === taskStatus.id
+          ? { ...taskStatus,
+            status: taskStatus.status }
+          : task,
+      ),
     );
   }
 
@@ -63,6 +75,7 @@ export default function Dashboard() {
           onAddTask={handleAddTask}
           onUpdateTask={handleUpdateTask}
           onDeleteTask={handleDeleteTask}
+          onStatusSwitchTask={handleStatusSwitchTask}
         />
       </div>
     </main>
