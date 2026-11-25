@@ -59,7 +59,7 @@ export default function Dashboard() {
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
   const filteredTasks = tasks.filter((task) =>
     task.title.toLowerCase().includes(normalizedSearchTerm) &&
-    (statusFilter === "all" || task.status === statusFilter)
+    (statusFilter === "all" || task.status === Number(statusFilter))
   );
 
 
@@ -114,7 +114,7 @@ export default function Dashboard() {
             >
               <option value="all">All statuses</option>
               {STATUSES.map((status) => (
-                <option key={status.id} value={status.value}>
+                <option key={status.id} value={status.id}>
                   {status.label}
                 </option>
               ))}
