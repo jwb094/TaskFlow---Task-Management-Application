@@ -53,6 +53,12 @@ export default function Dashboard() {
     );
   }
 
+
+  const normalizedSearchTerm = searchTerm.trim().toLowerCase();
+  const filteredTasks = tasks.filter((task) =>
+    task.title.toLowerCase().includes(normalizedSearchTerm),
+  );
+
   return (
     <main
       className="dashboard__main flex w-full min-w-0 flex-1 flex-col lg:flex-row"
@@ -89,7 +95,7 @@ export default function Dashboard() {
         </section>
         {/* Pass the current tasks and creation callback down to the board. */}
         <TaskBoard
-          tasks={tasks}
+          tasks={filteredTasks}
           onAddTask={handleAddTask}
           onUpdateTask={handleUpdateTask}
           onDeleteTask={handleDeleteTask}
