@@ -3,6 +3,7 @@ import Sidebar from "../components/layout/Sidebar";
 import TaskBoard from "../components/tasks/TaskBoard";
 import initialTasks from "../data/initialTasks";
 import { PRIORITIES, STATUSES, CATEGORIES } from "../data/taskOptions";
+import TaskDetailModal from "../components/tasks/TaskDetailModal";
 
 export default function Dashboard() {
   // Keep the task list as the source of truth for all board columns.
@@ -269,6 +270,13 @@ export default function Dashboard() {
           searchTaskTerm={searchTerm}
           onViewTask={handleViewTask}
         />
+        {/* The selected-task state controls whether the detail modal is shown. */}
+        {selectedTask && (
+          <TaskDetailModal
+            task={selectedTask}
+            onClose={handleCloseTaskModal}
+          />
+        )}
       </div>
     </main>
   );
