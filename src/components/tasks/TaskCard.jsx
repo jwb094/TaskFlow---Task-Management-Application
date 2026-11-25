@@ -19,6 +19,8 @@ export default function TaskCard({
   onDeleteTask,
   // Status workflow: passes a task with a changed status back to the board.
   onStatusSwitchTask,
+
+  onViewTask
 }) {
   // Resolve display-only task metadata from the shared option lists.
   // Match stored IDs to the shared option data used by the board.
@@ -54,6 +56,10 @@ export default function TaskCard({
     onStatusSwitchTask(updateStatusTask);
   }
 
+  function handleSelectedTaskToView(){
+    onViewTask()
+  }
+
   return (
     <article className="task-card rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md">
       {/* Editing workflow: switch to the form, then return to the card after saving or cancelling. */}
@@ -68,6 +74,29 @@ export default function TaskCard({
           {/* Card actions workflow: edit or delete this task. */}
           <div className=" task-card__actions | flex items-start mb-3">
             <ul className="flex flex-row justify-between w-full">
+               <li>
+                {/* View Button */}
+                <button
+                  aria-label={`View ${task.title}`}
+                  className="rounded-full"
+                  onClick={handleSelectedTaskToView(task)}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#2563eb"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </li>
               <li>
                 {/* Edit Button */}
                 <button
