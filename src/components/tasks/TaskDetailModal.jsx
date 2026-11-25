@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import { CATEGORIES } from "../../data/taskOptions";
+import { CATEGORIES, PRIORITIES } from "../../data/taskOptions";
 import "./taskModal.css";
 
 function formatTaskDate(dateValue) {
@@ -9,6 +9,7 @@ function formatTaskDate(dateValue) {
 
 export default function TaskDetailModal({ task, onClose }) {
   const category = CATEGORIES.find((item) => item.id === task.category);
+  const priority = PRIORITIES.find((item) => item.id === task.priority);
 
   return createPortal(
     <div className="modal-container s_modal_show">
@@ -17,17 +18,29 @@ export default function TaskDetailModal({ task, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="task-detail-title"
+        aria-describedby="task-detail-description"
+        tabIndex={-1}
       >
         <div className="modal-header-element">
-          <h2 id="task-detail-title">{task.title}</h2>
+          <div className="modal-title-group">
+            <h2 id="task-detail-title">{task.title}</h2>
+            <span
+              className={`modal-priority modal-priority--${priority?.value ?? "unset"}`}
+            >
+              <span className="sr-only">Priority: </span>
+              {priority?.label ?? "Unspecified"}
+            </span>
+          </div>
           <button
             className="btn-close"
             type="button"
-            aria-label="Close"
+            aria-label={`Close details for ${task.title}`}
             onClick={onClose}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
               width="24"
               height="24"
               viewBox="0 0 24 24"
@@ -43,7 +56,7 @@ export default function TaskDetailModal({ task, onClose }) {
           </button>
         </div>
         <div className="modal-body">
-          <p>{task.description}</p>
+          <p id="task-detail-description">{task.description}</p>
           <p className="modal-category">
             Category: {category?.label ?? "Uncategorized"}
           </p>
@@ -51,8 +64,11 @@ export default function TaskDetailModal({ task, onClose }) {
           {task.createdAt && (
             <p>Created date: {formatTaskDate(task.createdAt)}</p>
           )}
-          <section className="modal-labels">
-            <h3>Labels</h3>
+          <section
+            className="modal-labels"
+            aria-labelledby="task-detail-labels-heading"
+          >
+            <h3 id="task-detail-labels-heading">Labels</h3>
             {task.labels?.length ? (
               <ul>
                 {task.labels.map((label) => (
@@ -65,8 +81,11 @@ export default function TaskDetailModal({ task, onClose }) {
           </section>
         </div>
         <div className="modal-bottom-content">
-          <section className="modal-comments">
-            <h3>Comments</h3>
+          <section
+            className="modal-comments"
+            aria-labelledby="task-detail-comments-heading"
+          >
+            <h3 id="task-detail-comments-heading">Comments</h3>
             {task.comments?.length ? (
               <ul>
                 {task.comments.map((comment) => (
