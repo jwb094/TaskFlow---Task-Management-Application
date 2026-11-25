@@ -5,13 +5,16 @@ import initialTasks from "../data/initialTasks";
 import { PRIORITIES, STATUSES, CATEGORIES } from "../data/taskOptions";
 
 export default function Dashboard() {
-  // Keep the task list here so changes are shared across the board columns.
+  // Keep the task list as the source of truth for all board columns.
   const [tasks, setTasks] = useState(initialTasks);
+  // These controlled values determine which tasks are shown and in what order.
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [sortBy, setSortBy] = useState("default");
+  // Track the task selected for the detail-view workflow.
+  const [selectedTask, setSelectedTask] = useState(null);
   // Append a new task while deriving its ID from the latest task list.
   function handleAddTask(newTask) {
     setTasks((previousTasks) => {
@@ -93,6 +96,11 @@ export default function Dashboard() {
               return 0;
           }
         });
+
+
+    function handleViewTask(task){
+      setSelectedTask(task);
+    }
 
   return (
     <main
@@ -245,10 +253,8 @@ export default function Dashboard() {
           )}
           {sortedTasks.length === 0 && (
             <p className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
-          
-                No tasks match your current filters. Try adjusting your search
-                or filters.
-            
+              No tasks match your current filters. Try adjusting your search or
+              filters.
             </p>
           )}
         </section>
@@ -260,6 +266,7 @@ export default function Dashboard() {
           onDeleteTask={handleDeleteTask}
           onStatusSwitchTask={handleStatusSwitchTask}
           searchTaskTerm={searchTerm}
+          onViewTask={handleViewTask}
         />
       </div>
     </main>
