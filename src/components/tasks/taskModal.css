@@ -52,6 +52,33 @@
   line-height: 1.75rem;
 }
 
+.modal-title-group {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.modal-priority {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.modal-priority--high {
+  color: #be123c;
+}
+
+.modal-priority--medium {
+  color: #b45309;
+}
+
+.modal-priority--low {
+  color: #047857;
+}
+
 .modal p {
   margin: 0;
   color: #475569;
