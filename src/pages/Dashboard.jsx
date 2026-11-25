@@ -149,7 +149,7 @@ export default function Dashboard() {
           <div className="w-full min-w-0 sm:flex-1">
             <label
               className="block text-xs font-semibold text-slate-700"
-              htmlFor="priority-filter"
+            htmlFor="category-filter"
             >
               Category
             </label>
@@ -194,7 +194,8 @@ export default function Dashboard() {
           )}
           {filteredTasks.length === 0 && (
             <span className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
-              Sorry, no tasks found.
+             <p>No tasks match your current filters.
+Try adjusting your search or filters.</p>
             </span>
           )}
         </section>
