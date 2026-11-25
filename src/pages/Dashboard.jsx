@@ -2,7 +2,7 @@ import { useState } from "react";
 import Sidebar from "../components/layout/Sidebar";
 import TaskBoard from "../components/tasks/TaskBoard";
 import initialTasks from "../data/initialTasks";
-import { PRIORITIES, STATUSES } from "../data/taskOptions";
+import { PRIORITIES, STATUSES,CATEGORIES } from "../data/taskOptions";
 
 export default function Dashboard() {
   // Keep the task list here so changes are shared across the board columns.
@@ -10,6 +10,7 @@ export default function Dashboard() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
 
   // Append a new task while deriving its ID from the latest task list.
   function handleAddTask(newTask) {
@@ -61,7 +62,8 @@ export default function Dashboard() {
   const filteredTasks = tasks.filter((task) =>
     task.title.toLowerCase().includes(normalizedSearchTerm) &&
     (statusFilter === "all" || task.status === Number(statusFilter)) &&
-    (priorityFilter === "all" || task.priority === Number(priorityFilter))
+    (priorityFilter === "all" || task.priority === Number(priorityFilter)) &&
+    (categoryFilter === "all" || task.category === Number(categoryFilter))
   );
 
 
@@ -82,8 +84,8 @@ export default function Dashboard() {
             Keep track of what needs to get done.
           </p>
         </header>
-        <section className="c-filters mb-6 flex w-full flex-col gap-4 sm:flex-row">
-          <div className="w-full sm:w-1/5">
+        <section className="c-filters mb-6 flex w-full flex-col gap-4 sm:flex-row sm:items-end">
+          <div className="w-full min-w-0 sm:flex-1">
             <label
               className="block text-xs font-semibold text-slate-700"
               htmlFor="task-search"
@@ -100,7 +102,7 @@ export default function Dashboard() {
               onChange={(event) => setSearchTerm(event.target.value)}
             />
           </div>
-          <div className="w-full sm:w-1/5">
+          <div className="w-full min-w-0 sm:flex-1">
             <label
               className="block text-xs font-semibold text-slate-700"
               htmlFor="status-filter"
@@ -122,7 +124,7 @@ export default function Dashboard() {
               ))}
             </select>
           </div>
-          <div className="w-full sm:w-1/5">
+          <div className="w-full min-w-0 sm:flex-1">
             <label
               className="block text-xs font-semibold text-slate-700"
               htmlFor="priority-filter"
@@ -144,6 +146,57 @@ export default function Dashboard() {
               ))}
             </select>
           </div>
+          <div className="w-full min-w-0 sm:flex-1">
+            <label
+              className="block text-xs font-semibold text-slate-700"
+              htmlFor="priority-filter"
+            >
+              Category
+            </label>
+            <select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              id="category-filter"
+              name="category"
+              value={categoryFilter}
+              onChange={(event) => setCategoryFilter(event.target.value)}
+            >
+              <option value="all">All categories</option>
+              {[...CATEGORIES]
+                .sort((a, b) => a.label.localeCompare(b.label))
+                .map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.label}
+                  </option>
+                ))}
+            </select>
+          </div>
+          <button
+            className="w-full shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto"
+            type="button"
+            onClick={() => {
+              setSearchTerm("");
+              setStatusFilter("all");
+              setPriorityFilter("all");
+              setCategoryFilter("all");
+            }}
+          >
+            Clear filters
+          </button>
+        </section>
+        <section
+          className="results-and-messages mb-4"
+          aria-live="polite"
+        >
+          {filteredTasks.length > 0 && (
+            <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">
+              Number of Results: {filteredTasks.length}
+            </span>
+          )}
+          {filteredTasks.length === 0 && (
+            <span className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+              Sorry, no tasks found.
+            </span>
+          )}
         </section>
         {/* Pass the current tasks and creation callback down to the board. */}
         <TaskBoard
