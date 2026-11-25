@@ -2,7 +2,7 @@ import { useState } from "react";
 import Sidebar from "../components/layout/Sidebar";
 import TaskBoard from "../components/tasks/TaskBoard";
 import initialTasks from "../data/initialTasks";
-import { PRIORITIES, STATUSES,CATEGORIES } from "../data/taskOptions";
+import { PRIORITIES, STATUSES, CATEGORIES } from "../data/taskOptions";
 
 export default function Dashboard() {
   // Keep the task list here so changes are shared across the board columns.
@@ -11,7 +11,7 @@ export default function Dashboard() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
-
+  const [sortBy, setSortBy] = useState("default");
   // Append a new task while deriving its ID from the latest task list.
   function handleAddTask(newTask) {
     setTasks((previousTasks) => {
@@ -50,22 +50,46 @@ export default function Dashboard() {
       // Replace the matching task and preserve every other task unchanged.
       previousTasks.map((task) =>
         task.id === taskStatus.id
-          ? { ...taskStatus,
-            status: taskStatus.status }
+          ? { ...taskStatus, status: taskStatus.status }
           : task,
       ),
     );
   }
 
-
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
-  const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(normalizedSearchTerm) &&
-    (statusFilter === "all" || task.status === Number(statusFilter)) &&
-    (priorityFilter === "all" || task.priority === Number(priorityFilter)) &&
-    (categoryFilter === "all" || task.category === Number(categoryFilter))
+  const filteredTasks = tasks.filter(
+    (task) =>
+      task.title.toLowerCase().includes(normalizedSearchTerm) &&
+      (statusFilter === "all" || task.status === Number(statusFilter)) &&
+      (priorityFilter === "all" || task.priority === Number(priorityFilter)) &&
+      (categoryFilter === "all" || task.category === Number(categoryFilter)),
   );
 
+  const sortedTasks =
+    sortBy === "default"
+      ? filteredTasks
+      : [...filteredTasks].sort((a, b) => {
+          switch (sortBy) {
+            case "due-earliest":
+              if (!a.dueDate) return b.dueDate ? 1 : 0;
+              if (!b.dueDate) return -1;
+              return a.dueDate.localeCompare(b.dueDate);
+            case "due-latest":
+              if (!a.dueDate) return b.dueDate ? 1 : 0;
+              if (!b.dueDate) return -1;
+              return b.dueDate.localeCompare(a.dueDate);
+            case "priority-highest":
+              return b.priority - a.priority;
+            case "priority-lowest":
+              return a.priority - b.priority;
+            case "created-recent":
+              return b.createdAt.localeCompare(a.createdAt);
+            case "created-oldest":
+              return a.createdAt.localeCompare(b.createdAt);
+            default:
+              return 0;
+          }
+        });
 
   return (
     <main
@@ -149,7 +173,7 @@ export default function Dashboard() {
           <div className="w-full min-w-0 sm:flex-1">
             <label
               className="block text-xs font-semibold text-slate-700"
-            htmlFor="category-filter"
+              htmlFor="category-filter"
             >
               Category
             </label>
@@ -170,6 +194,29 @@ export default function Dashboard() {
                 ))}
             </select>
           </div>
+          <div className="w-full min-w-0 sm:flex-1">
+            <label
+              className="block text-xs font-semibold text-slate-700"
+              htmlFor="task-sort"
+            >
+              Sort by
+            </label>
+            <select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              id="task-sort"
+              name="sort"
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value)}
+            >
+              <option value="default">Default order</option>
+              <option value="due-earliest">Due date (earliest first)</option>
+              <option value="due-latest">Due date (latest first)</option>
+              <option value="priority-highest">Priority (highest first)</option>
+              <option value="priority-lowest">Priority (lowest first)</option>
+              <option value="created-recent">Recently created</option>
+              <option value="created-oldest">Oldest created</option>
+            </select>
+          </div>
           <button
             className="w-full shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto"
             type="button"
@@ -178,15 +225,13 @@ export default function Dashboard() {
               setStatusFilter("all");
               setPriorityFilter("all");
               setCategoryFilter("all");
+              setSortBy("default");
             }}
           >
             Clear filters
           </button>
         </section>
-        <section
-          className="results-and-messages mb-4"
-          aria-live="polite"
-        >
+        <section className="results-and-messages mb-4" aria-live="polite">
           {filteredTasks.length > 0 && (
             <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">
               Number of Results: {filteredTasks.length}
@@ -194,14 +239,16 @@ export default function Dashboard() {
           )}
           {filteredTasks.length === 0 && (
             <span className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
-             <p>No tasks match your current filters.
-Try adjusting your search or filters.</p>
+              <p>
+                No tasks match your current filters. Try adjusting your search
+                or filters.
+              </p>
             </span>
           )}
         </section>
         {/* Pass the current tasks and creation callback down to the board. */}
         <TaskBoard
-          tasks={filteredTasks}
+          tasks={sortedTasks}
           onAddTask={handleAddTask}
           onUpdateTask={handleUpdateTask}
           onDeleteTask={handleDeleteTask}
