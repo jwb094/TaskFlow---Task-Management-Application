@@ -2,11 +2,13 @@ import { useState } from "react";
 import Sidebar from "../components/layout/Sidebar";
 import TaskBoard from "../components/tasks/TaskBoard";
 import initialTasks from "../data/initialTasks";
+import { STATUSES } from "../data/taskOptions";
 
 export default function Dashboard() {
   // Keep the task list here so changes are shared across the board columns.
   const [tasks, setTasks] = useState(initialTasks);
   const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   // Append a new task while deriving its ID from the latest task list.
   function handleAddTask(newTask) {
@@ -56,8 +58,10 @@ export default function Dashboard() {
 
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
   const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(normalizedSearchTerm),
+    task.title.toLowerCase().includes(normalizedSearchTerm) &&
+    (statusFilter === "all" || task.status === statusFilter)
   );
+
 
   return (
     <main
@@ -76,22 +80,46 @@ export default function Dashboard() {
             Keep track of what needs to get done.
           </p>
         </header>
-        <section className="c-filters mb-6 max-w-md">
-          <label
-            className="block text-xs font-semibold text-slate-700"
-            htmlFor="task-search"
-          >
-            Search tasks
-          </label>
-          <input
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-            id="task-search"
-            name="search"
-            type="text"
-            placeholder="Search tasks..."
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-          />
+        <section className="c-filters mb-6 flex w-full flex-col gap-4 sm:flex-row">
+          <div className="w-full sm:w-1/5">
+            <label
+              className="block text-xs font-semibold text-slate-700"
+              htmlFor="task-search"
+            >
+              Search tasks
+            </label>
+            <input
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              id="task-search"
+              name="search"
+              type="text"
+              placeholder="Search tasks..."
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+            />
+          </div>
+          <div className="w-full sm:w-1/5">
+            <label
+              className="block text-xs font-semibold text-slate-700"
+              htmlFor="status-filter"
+            >
+              Status
+            </label>
+            <select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              id="status-filter"
+              name="status"
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="all">All statuses</option>
+              {STATUSES.map((status) => (
+                <option key={status.id} value={status.value}>
+                  {status.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </section>
         {/* Pass the current tasks and creation callback down to the board. */}
         <TaskBoard
