@@ -2,13 +2,14 @@ import { useState } from "react";
 import Sidebar from "../components/layout/Sidebar";
 import TaskBoard from "../components/tasks/TaskBoard";
 import initialTasks from "../data/initialTasks";
-import { STATUSES } from "../data/taskOptions";
+import { PRIORITIES, STATUSES } from "../data/taskOptions";
 
 export default function Dashboard() {
   // Keep the task list here so changes are shared across the board columns.
   const [tasks, setTasks] = useState(initialTasks);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [priorityFilter, setPriorityFilter] = useState("all");
 
   // Append a new task while deriving its ID from the latest task list.
   function handleAddTask(newTask) {
@@ -59,7 +60,8 @@ export default function Dashboard() {
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
   const filteredTasks = tasks.filter((task) =>
     task.title.toLowerCase().includes(normalizedSearchTerm) &&
-    (statusFilter === "all" || task.status === Number(statusFilter))
+    (statusFilter === "all" || task.status === Number(statusFilter)) &&
+    (priorityFilter === "all" || task.priority === Number(priorityFilter))
   );
 
 
@@ -116,6 +118,28 @@ export default function Dashboard() {
               {STATUSES.map((status) => (
                 <option key={status.id} value={status.id}>
                   {status.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="w-full sm:w-1/5">
+            <label
+              className="block text-xs font-semibold text-slate-700"
+              htmlFor="priority-filter"
+            >
+              Priority
+            </label>
+            <select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              id="priority-filter"
+              name="priority"
+              value={priorityFilter}
+              onChange={(event) => setPriorityFilter(event.target.value)}
+            >
+              <option value="all">All priorities</option>
+              {[...PRIORITIES].reverse().map((priority) => (
+                <option key={priority.id} value={priority.id}>
+                  {priority.label}
                 </option>
               ))}
             </select>
