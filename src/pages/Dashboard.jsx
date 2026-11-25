@@ -48,6 +48,7 @@ export default function Dashboard() {
     );
   }
 
+  // Update a task's status while preserving the rest of the task list.
   function handleStatusSwitchTask(taskStatus) {
     setTasks((previousTasks) =>
       // Replace the matching task and preserve every other task unchanged.
