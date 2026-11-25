@@ -56,6 +56,7 @@ export default function Dashboard() {
     );
   }
 
+  // Filter tasks by search text and each selected task attribute.
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
   const filteredTasks = tasks.filter(
     (task) =>
@@ -65,6 +66,8 @@ export default function Dashboard() {
       (categoryFilter === "all" || task.category === Number(categoryFilter)),
   );
 
+  // Sort a copy of the filtered tasks so the original task order remains intact.
+  // Tasks without due dates stay last for either due-date sort.
   const sortedTasks =
     sortBy === "default"
       ? filteredTasks
@@ -108,6 +111,7 @@ export default function Dashboard() {
             Keep track of what needs to get done.
           </p>
         </header>
+        {/* Search, filter, and sort controls combine to shape the board view. */}
         <section className="c-filters mb-6 flex w-full flex-col gap-4 sm:flex-row sm:items-end">
           <div className="w-full min-w-0 sm:flex-1">
             <label
@@ -217,6 +221,7 @@ export default function Dashboard() {
               <option value="created-oldest">Oldest created</option>
             </select>
           </div>
+          {/* Reset every search, filter, and sort selection to its default. */}
           <button
             className="w-full shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto"
             type="button"
@@ -231,6 +236,7 @@ export default function Dashboard() {
             Clear filters
           </button>
         </section>
+        {/* Announce the result count or prompt when no tasks match. */}
         <section className="results-and-messages mb-4" aria-live="polite">
           {filteredTasks.length > 0 && (
             <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">
@@ -246,7 +252,7 @@ export default function Dashboard() {
             </span>
           )}
         </section>
-        {/* Pass the current tasks and creation callback down to the board. */}
+        {/* Pass the sorted results and task callbacks down to the board. */}
         <TaskBoard
           tasks={sortedTasks}
           onAddTask={handleAddTask}
