@@ -100,10 +100,15 @@ export default function Dashboard() {
         });
 
 
-    function handleViewTask(task){
-      setSelectedTask(task);
-    }
+  // Select a task to open its detail modal.
+  function handleViewTask(task) {
+    setSelectedTask(task);
+  }
 
+  // Clear the selection to close the detail modal.
+  function handleCloseTaskModal() {
+    setSelectedTask(null);
+  }
   return (
     <main
       className="dashboard__main flex w-full min-w-0 flex-1 flex-col lg:flex-row"
