@@ -189,12 +189,12 @@ export default function TaskCard({
             </select>
           </div>
 
-          <p className="task-card__description line-clamp-3 text-sm leading-5 text-slate-600">
+          {/* <p className="task-card__description line-clamp-3 text-sm leading-5 text-slate-600">
             {task.description}
-          </p>
+          </p> */}
 
           {/* Task organization workflow: display labels when present. */}
-          {task.labels?.length > 0 && (
+          {/* {task.labels?.length > 0 && (
             <ul className="task-card__labels mt-3 flex flex-wrap gap-1.5">
               {task.labels.slice(0, 3).map((label) => (
                 <li
@@ -210,10 +210,10 @@ export default function TaskCard({
                 </li>
               )}
             </ul>
-          )}
+          )} */}
 
           {/* Task metadata workflow: show category, due date, and comment count. */}
-          <footer className="task-card__footer mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+          {/* <footer className="task-card__footer mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
             {category && (
               <span className="task-card__category">{category.label}</span>
             )}
@@ -226,7 +226,7 @@ export default function TaskCard({
                 </span>
               )}
             </div>
-          </footer>
+          </footer> */}
         </>
       )}
     </article>
