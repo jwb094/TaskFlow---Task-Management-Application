@@ -6,6 +6,7 @@ import initialTasks from "../data/initialTasks";
 export default function Dashboard() {
   // Keep the task list here so changes are shared across the board columns.
   const [tasks, setTasks] = useState(initialTasks);
+  const [searchTerm, setSearchTerm] = useState("");
 
   // Append a new task while deriving its ID from the latest task list.
   function handleAddTask(newTask) {
@@ -69,6 +70,23 @@ export default function Dashboard() {
             Keep track of what needs to get done.
           </p>
         </header>
+        <section className="c-filters mb-6 max-w-md">
+          <label
+            className="block text-xs font-semibold text-slate-700"
+            htmlFor="task-search"
+          >
+            Search tasks
+          </label>
+          <input
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            id="task-search"
+            name="search"
+            type="text"
+            placeholder="Search tasks..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+        </section>
         {/* Pass the current tasks and creation callback down to the board. */}
         <TaskBoard
           tasks={tasks}
@@ -76,6 +94,7 @@ export default function Dashboard() {
           onUpdateTask={handleUpdateTask}
           onDeleteTask={handleDeleteTask}
           onStatusSwitchTask={handleStatusSwitchTask}
+          searchTaskTerm={searchTerm}
         />
       </div>
     </main>
