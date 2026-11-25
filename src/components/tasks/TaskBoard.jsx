@@ -3,7 +3,7 @@ import { STATUSES } from "../../data/taskOptions";
 import TaskCard from "./TaskCard";
 import TaskColumn from "./TaskColumn";
 
-export default function TaskBoard({ tasks, onAddTask,onUpdateTask,onDeleteTask,onStatusSwitchTask }) {
+export default function TaskBoard({ tasks, onAddTask,onUpdateTask,onDeleteTask,onStatusSwitchTask, onViewTask }) {
   const [activeColumn, setActiveColumn] = useState(null);
 
   function handleExpandedColumn(status) {
@@ -43,6 +43,7 @@ export default function TaskBoard({ tasks, onAddTask,onUpdateTask,onDeleteTask,o
                 onUpdateTask={onUpdateTask} 
                 onDeleteTask={onDeleteTask}
                 onStatusSwitchTask={onStatusSwitchTask}
+                onViewTask={onViewTask}
                 />
               ))}
             </TaskColumn>
