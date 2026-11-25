@@ -56,8 +56,8 @@ export default function TaskCard({
     onStatusSwitchTask(updateStatusTask);
   }
 
-  function handleSelectedTaskToView(){
-    onViewTask()
+  function handleSelectedTaskToView(task){
+    onViewTask(task)
   }
 
   return (
@@ -79,7 +79,7 @@ export default function TaskCard({
                 <button
                   aria-label={`View ${task.title}`}
                   className="rounded-full"
-                  onClick={handleSelectedTaskToView(task)}
+                  onClick={()=>handleSelectedTaskToView(task)}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
