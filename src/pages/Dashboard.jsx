@@ -238,18 +238,18 @@ export default function Dashboard() {
         </section>
         {/* Announce the result count or prompt when no tasks match. */}
         <section className="results-and-messages mb-4" aria-live="polite">
-          {filteredTasks.length > 0 && (
+          {sortedTasks.length > 0 && (
             <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">
               Number of Results: {filteredTasks.length}
             </span>
           )}
-          {filteredTasks.length === 0 && (
-            <span className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
-              <p>
+          {sortedTasks.length === 0 && (
+            <p className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+          
                 No tasks match your current filters. Try adjusting your search
                 or filters.
-              </p>
-            </span>
+            
+            </p>
           )}
         </section>
         {/* Pass the sorted results and task callbacks down to the board. */}
