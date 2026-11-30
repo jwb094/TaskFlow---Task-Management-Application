@@ -19,8 +19,12 @@ export default function TaskCard({
   onDeleteTask,
   // Status workflow: passes a task with a changed status back to the board.
   onStatusSwitchTask,
-
-  onViewTask
+  // View workflow: sends the selected task to the board to open its details.
+  onViewTask,
+  // Drag workflow: notifies the board when dragging this task starts.
+  onDragStart,
+  // Drag workflow: notifies the board when dragging this task ends.
+  onDragEnd,
 }) {
   // Resolve display-only task metadata from the shared option lists.
   // Match stored IDs to the shared option data used by the board.
@@ -56,12 +60,28 @@ export default function TaskCard({
     onStatusSwitchTask(updateStatusTask);
   }
 
-  function handleSelectedTaskToView(task){
-    onViewTask(task)
+  function handleSelectedTaskToView(task) {
+    onViewTask(task);
+  }
+
+  function handleDragStart(event) {
+    // Store the ID of the task being dragged.
+    event.dataTransfer.setData("text/plain", task.id);
+    // Tell the browser this is a move operation.
+    event.dataTransfer.effectAllowed = "move";
+  }
+
+  function handleDragEnd() {
+    // We'll use this later to reset the card's visual state.
   }
 
   return (
-    <article className="task-card rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md">
+    <article
+      className="task-card rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md"
+      draggable={!isEditing}
+      onDragStart={(event) => handleDragStart(event)}
+      onDragEnd={handleDragEnd}
+    >
       {/* Editing workflow: switch to the form, then return to the card after saving or cancelling. */}
       {isEditing ? (
         <TaskForm
@@ -74,12 +94,12 @@ export default function TaskCard({
           {/* Card actions workflow: edit or delete this task. */}
           <div className=" task-card__actions | flex items-start mb-3">
             <ul className="flex flex-row justify-between w-full">
-               <li>
+              <li>
                 {/* View Button */}
                 <button
                   aria-label={`View ${task.title}`}
                   className="rounded-full"
-                  onClick={()=>handleSelectedTaskToView(task)}
+                  onClick={() => handleSelectedTaskToView(task)}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -169,7 +189,7 @@ export default function TaskCard({
           <div>
             <label
               className="block text-xs font-semibold text-slate-700"
-             htmlFor={`status-${task.id}`}
+              htmlFor={`status-${task.id}`}
             >
               Change Status
             </label>
