@@ -40,6 +40,8 @@ export default function Dashboard() {
         task.id === updatedTask.id ? updatedTask : task,
       ),
     );
+
+    setSelectedTask(updatedTask);
   }
 
   // Delete workflow: remove the selected task from the current task list.
@@ -98,7 +100,6 @@ export default function Dashboard() {
               return 0;
           }
         });
-
 
   // Select a task to open its detail modal.
   function handleViewTask(task) {
@@ -280,6 +281,8 @@ export default function Dashboard() {
           <TaskDetailModal
             task={selectedTask}
             onClose={handleCloseTaskModal}
+            onUpdateTask={handleUpdateTask}
+            onDeleteTask={handleDeleteTask}
           />
         )}
       </div>
