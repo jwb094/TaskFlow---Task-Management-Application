@@ -186,28 +186,6 @@ export default function TaskCard({
           </div>
           {/** change status */}
 
-          <div>
-            <label
-              className="block text-xs font-semibold text-slate-700"
-              htmlFor={`status-${task.id}`}
-            >
-              Change Status
-            </label>
-            <select
-              className={fieldClassName}
-              id={`status-${task.id}`}
-              name="status"
-              value={task.status}
-              onChange={(event) => handleChangeTaskStatus(event.target.value)}
-            >
-              {/* Use the shared priority options so labels match task cards. */}
-              {STATUSES.map((status) => (
-                <option key={status.id} value={status.id}>
-                  {status.label}
-                </option>
-              ))}
-            </select>
-          </div>
 
         </>
       )}
