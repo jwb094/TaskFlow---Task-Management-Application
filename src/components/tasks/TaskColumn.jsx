@@ -31,6 +31,8 @@ export default function TaskColumn({
     <section
       className="task-column flex min-w-0 max-h-[calc(100dvh-12rem)] min-h-80 w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
       aria-labelledby={headingId}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
     >
       <header className="task-column__header flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3">
         {/* Header workflow: show the column title and current task count. */}
@@ -87,14 +89,13 @@ export default function TaskColumn({
           />
         )}
         {/* Task-list workflow: render existing cards or an empty-column prompt. */}
-        {Children.count(children) > 0 ? (
-          children
-        ) : (
-         !isExpanded && (<p className="task-column__empty rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">
-            No tasks in this column yet.
-          </p>)
-        )}
-      
+        {Children.count(children) > 0
+          ? children
+          : !isExpanded && (
+              <p className="task-column__empty rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">
+                No tasks in this column yet.
+              </p>
+            )}
       </div>
     </section>
   );
