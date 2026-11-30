@@ -2,11 +2,7 @@ import { useState } from "react";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navItems = [
-    { label: "Overview", href: "#overview" },
-    { label: "My Tasks", href: "#my-tasks" },
-    { label: "Projects", href: "#projects" },
-  ];
+
 
   return (
     <header className="navbar border-b border-slate-200 bg-white text-left shadow-sm">
@@ -83,40 +79,8 @@ export default function Navbar() {
           }`}
           id="navbar-menu"
         >
-          <ul className="navbar__links flex flex-col gap-1 md:ml-8 md:flex-row md:items-center md:gap-2">
-            {navItems.map((item) => (
-              <li className="navbar__item" key={item.href}>
-                <a
-                  className="navbar__link block rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                  href={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+   
 
-          <a
-            className="navbar__action mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:mt-0"
-            href="#new-task"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <svg
-              className="navbar__action-icon size-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 5v14m-7-7h14"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-            New task
-          </a>
         </div>
       </nav>
     </header>
