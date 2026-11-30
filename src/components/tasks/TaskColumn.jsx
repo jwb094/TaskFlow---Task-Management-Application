@@ -2,17 +2,28 @@ import { Children, useId, useState } from "react";
 import TaskForm from "./TaskForm";
 
 export default function TaskColumn({
-  
-  title = "To do",// Label displayed in the column header.
-  count,  // Number shown beside the title; falls back to the number of child tasks.
-  children,  // Task cards rendered inside the column.
-  isExpanded = false, // Controls whether the new-task form is visible.
-  onToggleAddForm, // Toggles the new-task form open or closed.
-  status,  // Status object used to set the status of a newly created task.
-  onAddTask,  // Callback called with the details of a newly created task.
-  onCloseForm,// Callback called.  reset the active column after submitting or cancelling the task form.
-  onUpdateTask, // Callback called: replace an existing task on the board after editing.
-
+  // Column heading workflow: provide the title displayed above its tasks.
+  title = "To do",
+  // Task-count workflow: show the supplied count or fall back to rendered children.
+  count,
+  // Task-list workflow: render the task cards inside this column.
+  children,
+  // Add-task workflow: control whether the new-task form is visible.
+  isExpanded = false,
+  // Add-task workflow: ask the board to open or close this column's form.
+  onToggleAddForm,
+  // Task-creation workflow: provide the status assigned to a new task.
+  status,
+  // Task-creation workflow: send the submitted task details to the board.
+  onAddTask,
+  // Form-close workflow: reset the board's active column after submit or cancel.
+  onCloseForm,
+  // Task-edit workflow: send edited task details back to the board.
+  onUpdateTask,
+  // Drag-over workflow: let the board handle a task hovering over this column.
+  onDragOver,
+  // Drop workflow: let the board handle a task dropped into this column.
+  onDrop,
 }) {
   // Generate a unique heading ID for this column's accessible label.
   const headingId = useId();
