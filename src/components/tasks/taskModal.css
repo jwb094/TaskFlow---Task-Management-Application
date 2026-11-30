@@ -158,14 +158,15 @@
 
 .modal-footer-element button {
   padding: 0.5rem 0.75rem;
-  background-color: #4f46e5;
+  /* background-color: #4f46e5; */
+   border: 1px solid #e2e8f0;
   color: #fff;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .modal-footer-element button:hover {
-  background-color: #4338ca;
+  background-color: #8b8b8e;
 }
 
 .modal-container button:focus-visible {
